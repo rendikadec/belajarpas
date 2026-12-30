@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BelajarPas — Kuis Gaya Belajar</title>
+<meta name="claude:search" content="Landing page BelajarPas, kuis gaya belajar visual, auditori, dan kinestetik untuk siswa SMA dan mahasiswa. Berisi maskot burung hantu, langkah pemakaian, tanya jawab, dan kuis 8 pertanyaan dengan tips.">
+    <!-- Google Fonts: Bricolage Grotesque & Atkinson Hyperlegible -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="stylesheet" href="../aset/css/gaya.css">
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#ff6000] selection:text-[#0b1538]">
+
+    <!-- Header / Navigasi -->
+    <header class="sticky top-0 z-40 border-b-2 border-bp-line bg-bp-bg/95 backdrop-blur">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <button onclick="showSection('hero')" class="flex items-center gap-2.5 group focus:outline-none"><span class="flex items-center gap-2 bg-white rounded-lg px-2 py-1"><img src="../aset/img/logo-ikon.webp" alt="" style="height:36px"><img src="../aset/img/logo-teks.webp" alt="BelajarPas" style="width:122px"></span></button>
+
+            <div class="flex items-center gap-3">
+                <span class="hidden sm:inline-block text-xs font-bold px-3 py-1 rounded-full bg-bp-soft text-bp-ink border border-bp-line">
+                    8 Soal · ± 2 Menit
+                </span>
+                <!-- Toggle Mode Terang / Gelap -->
+                <button id="themeToggle" type="button" aria-label="Ganti tema"
+                    class="p-2.5 rounded-xl border-2 border-bp-line bg-bp-bg hover:bg-bp-soft text-bp-ink transition-colors flex items-center gap-2 font-display font-bold text-sm">
+                    <span id="themeIcon">🌙</span>
+                    <span id="themeLabel" class="hidden sm:inline">Gelap</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-grow">
+
+        <!-- 1. HALAMAN DEPAN (HERO) -->
+        <section id="heroSection" class="hidden"></section>
+<section id="quizSection" class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+            <!-- Indikator Progres Bulat -->
+            <div class="ljk-card p-4 sm:p-5 mb-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+                    <div>
+                        <span class="text-xs font-display font-bold uppercase tracking-wider text-bp-ink">Lembar Jawaban Kuis (LJK)</span>
+                        <h2 id="quizStepTitle" class="text-lg font-extrabold">Pertanyaan 1 dari 8</h2>
+                    </div>
+                    <span id="answeredCount" class="text-sm font-bold px-3 py-1 rounded-full bg-bp-soft text-bp-ink border border-bp-line self-start sm:self-auto">
+                        0/8 Terisi
+                    </span>
+                </div>
+                <div id="progressDots" class="flex flex-wrap items-center gap-2 sm:gap-3"></div>
+            </div>
+
+            <!-- Kartu Soal -->
+            <div id="questionCard" class="ljk-card p-6 sm:p-8 ljk-grid-bg animate-fade-up">
+                <div class="flex items-start gap-3 mb-6">
+                    <span id="qNumberBadge" class="px-3 py-1 rounded-xl bg-bp-soft border-2 border-bp-line font-display font-extrabold text-bp-ink text-sm shrink-0">
+                        NO. 01
+                    </span>
+                    <h3 id="qText" class="text-xl sm:text-2xl font-display font-extrabold leading-snug"></h3>
+                </div>
+
+                <!-- Pilihan Jawaban (Diacak) -->
+                <div id="optionsContainer" class="space-y-3.5"></div>
+
+                <!-- Pesan Validasi Inline -->
+                <p id="quizError" class="hidden mt-4 text-sm font-bold px-4 py-2.5 rounded-xl bg-bp-soft border-2 border-[#b84300] text-[#b84300]">
+                    Pilih salah satu bulatan jawaban terlebih dahulu ya!
+                </p>
+
+                <!-- Tombol Navigasi Soal -->
+                <div class="mt-8 pt-5 border-t-2 border-bp-line flex items-center justify-between gap-3">
+                    <button id="prevBtn" type="button" onclick="prevQuestion()" class="btn-secondary px-5 py-3 rounded-xl text-sm sm:text-base flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                        Sebelumnya
+                    </button>
+                    <button id="nextBtn" type="button" onclick="nextQuestion()" class="btn-primary px-6 py-3 rounded-xl text-sm sm:text-base flex items-center gap-1.5">
+                        <span>Selanjutnya</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. FORMULIR NAMA & EMAIL CONTOH -->
+        <section id="formSection" class="hidden max-w-xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+            <div class="ljk-card p-6 sm:p-8 animate-fade-up">
+                <div class="text-center mb-6">
+                    <span class="inline-block text-xs font-display font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-bp-soft text-bp-ink border border-bp-line mb-3">
+                        Hampir Selesai!
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-bp-ink mb-2">Isi Identitas Peserta</h2>
+                    <p class="text-sm sm:text-base opacity-85">
+                        Masukkan nama dan email contoh untuk menampilkan lembar hasil gaya belajar milikmu. (Data tidak dikirim ke server.)
+                    </p>
+                </div>
+
+                <form id="identityForm" onsubmit="submitForm(event)" class="space-y-4">
+                    <div>
+                        <label for="userName" class="block font-display font-bold text-sm mb-1.5 text-bp-ink">Nama Lengkap / Panggilan</label>
+                        <input id="userName" type="text" required placeholder="Contoh: Budi Santoso"
+                               class="w-full px-4 py-3 rounded-xl border-2 border-bp-line bg-bp-bg text-bp-text focus:outline-none focus:border-[var(--ink)] font-semibold" />
+                    </div>
+                    <div>
+                        <label for="userEmail" class="block font-display font-bold text-sm mb-1.5 text-bp-ink">Email (Contoh)</label>
+                        <input id="userEmail" type="email" required placeholder="Contoh: budi@belajarpas.id"
+                               class="w-full px-4 py-3 rounded-xl border-2 border-bp-line bg-bp-bg text-bp-text focus:outline-none focus:border-[var(--ink)] font-semibold" />
+                    </div>
+                    <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                        <button type="button" onclick="backToLastQuestion()" class="btn-secondary px-5 py-3.5 rounded-xl text-sm sm:text-base">
+                            Kembali ke Soal
+                        </button>
+                        <button type="submit" class="btn-primary flex-grow px-6 py-3.5 rounded-xl text-base">
+                            Lihat Hasil Gaya Belajarku 🎉
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- 4. HALAMAN HASIL KUIS -->
+        <section id="resultSection" class="hidden max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+            <div class="ljk-card p-6 sm:p-8 ljk-grid-bg animate-fade-up">
+                <!-- Header Hasil + Maskot -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center pb-8 border-b-2 border-bp-line">
+                    <div class="md:col-span-8 space-y-3 text-center md:text-left">
+                        <span class="inline-block text-xs font-display font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-bp-soft text-bp-ink border border-bp-line">
+                            Lembar Hasil Resmi BelajarPas
+                        </span>
+                        <h2 id="resultGreeting" class="text-xl sm:text-2xl font-bold opacity-90"></h2>
+                        <h1 id="resultHeadline" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight"></h1>
+                        <p id="resultSummary" class="text-base sm:text-lg leading-relaxed opacity-90"></p>
+                    </div>
+                    <div class="md:col-span-4 flex justify-center">
+                        <img src="../aset/img/maskot.webp" alt="Maskot BelajarPas" class="w-40 sm:w-48 h-auto rounded-2xl border-2 border-bp-line bg-white p-2">
+                    </div>
+                </div>
+
+                <!-- Rincian Skor Visual, Auditori, Kinestetik -->
+                <div class="py-8 border-b-2 border-bp-line">
+                    <h3 class="text-xl font-extrabold text-bp-ink mb-5">Rincian Skor Gaya Belajar</h3>
+                    <div class="space-y-5">
+                        <!-- Visual -->
+                        <div>
+                            <div class="flex justify-between font-display font-bold text-sm sm:text-base mb-1.5">
+                                <span class="vak-v flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-vak-v"></span> Visual (Gambar &amp; Catatan)</span>
+                                <span id="scoreVText" class="vak-v">0/8 (0%)</span>
+                            </div>
+                            <div class="w-full h-4 rounded-full bg-bp-soft border border-bp-line overflow-hidden">
+                                <div id="barV" class="h-full rounded-full bg-vak-v transition-all duration-700" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <!-- Auditori -->
+                        <div>
+                            <div class="flex justify-between font-display font-bold text-sm sm:text-base mb-1.5">
+                                <span class="vak-a flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-vak-a"></span> Auditori (Suara &amp; Diskusi)</span>
+                                <span id="scoreAText" class="vak-a">0/8 (0%)</span>
+                            </div>
+                            <div class="w-full h-4 rounded-full bg-bp-soft border border-bp-line overflow-hidden">
+                                <div id="barA" class="h-full rounded-full bg-vak-a transition-all duration-700" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <!-- Kinestetik -->
+                        <div>
+                            <div class="flex justify-between font-display font-bold text-sm sm:text-base mb-1.5">
+                                <span class="vak-k flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-vak-k"></span> Kinestetik (Praktik &amp; Gerak)</span>
+                                <span id="scoreKText" class="vak-k">0/8 (0%)</span>
+                            </div>
+                            <div class="w-full h-4 rounded-full bg-bp-soft border border-bp-line overflow-hidden">
+                                <div id="barK" class="h-full rounded-full bg-vak-k transition-all duration-700" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tips Belajar Praktis -->
+                <div class="py-8">
+                    <h3 class="text-xl font-extrabold text-bp-ink mb-5">Tips Belajar yang Paling Cocok Untukmu</h3>
+                    <div id="tipsContainer" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+                </div>
+
+                <!-- Aksi Bawah -->
+                <div class="pt-6 border-t-2 border-bp-line flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <p id="resultEmailNote" class="text-xs sm:text-sm opacity-75 text-center sm:text-left"></p>
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        <button onclick="copyResult()" id="copyBtn" class="btn-secondary px-5 py-3 rounded-xl text-sm">
+                            Salin Ringkasan
+                        </button>
+                        <button onclick="restartQuiz()" class="btn-primary px-6 py-3 rounded-xl text-sm sm:text-base">
+                            Ulangi Kuis
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t-2 border-bp-line py-6 mt-10">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center text-xs sm:text-sm opacity-75 font-semibold">
+            © 2026 BelajarPas — Kuis Gaya Belajar VAK Interaktif
+        </div>
+    </footer>
+<script src="../aset/js/app.js"></script>
+</body>
+</html>

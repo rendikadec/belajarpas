@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BelajarPas — Kuis Gaya Belajar</title>
+<meta name="claude:search" content="Landing page BelajarPas, kuis gaya belajar visual, auditori, dan kinestetik untuk siswa SMA dan mahasiswa. Berisi maskot burung hantu, langkah pemakaian, tanya jawab, dan kuis 8 pertanyaan dengan tips.">
+    <!-- Google Fonts: Bricolage Grotesque & Atkinson Hyperlegible -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="stylesheet" href="aset/css/gaya.css">
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#ff6000] selection:text-[#0b1538]">
+
+    <!-- Header / Navigasi -->
+    <header class="sticky top-0 z-40 border-b-2 border-bp-line bg-bp-bg/95 backdrop-blur">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <button onclick="showSection('hero')" class="flex items-center gap-2.5 group focus:outline-none"><span class="flex items-center gap-2 bg-white rounded-lg px-2 py-1"><img src="aset/img/logo-ikon.webp" alt="" style="height:36px"><img src="aset/img/logo-teks.webp" alt="BelajarPas" style="width:122px"></span></button>
+
+            <div class="flex items-center gap-3">
+                <span class="hidden sm:inline-block text-xs font-bold px-3 py-1 rounded-full bg-bp-soft text-bp-ink border border-bp-line">
+                    8 Soal · ± 2 Menit
+                </span>
+                <!-- Toggle Mode Terang / Gelap -->
+                <button id="themeToggle" type="button" aria-label="Ganti tema"
+                    class="p-2.5 rounded-xl border-2 border-bp-line bg-bp-bg hover:bg-bp-soft text-bp-ink transition-colors flex items-center gap-2 font-display font-bold text-sm">
+                    <span id="themeIcon">🌙</span>
+                    <span id="themeLabel" class="hidden sm:inline">Gelap</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-grow">
+
+        <!-- 1. HALAMAN DEPAN (HERO) -->
+        <section id="heroSection" class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-16 space-y-20">
+<p class="rounded-2xl px-5 py-4 text-center text-lg font-bold -mb-12" style="background:#ff6000;color:#0b1538">Ssst… diskon 50%! Sisanya buat tahun baruan ya!</p>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+ <div class="text-center lg:text-left space-y-5">
+  <h1 class="text-4xl sm:text-5xl font-extrabold text-bp-ink leading-tight">Belajar terasa berat? Coba cara yang lebih pas buatmu</h1>
+  <p class="text-lg">Kuis singkat untuk siswa SMA dan mahasiswa. Kenali cara belajar yang paling kamu sukai, lalu bawa pulang tips yang bisa langsung dicoba.</p>
+  <div class="flex flex-wrap gap-3 justify-center lg:justify-start"><button type="button" onclick="bukaBeli()" class="btn-primary px-7 py-4 rounded-xl text-lg">Coba beli</button><button type="button" onclick="scrollToPreview()" class="btn-secondary px-6 py-4 rounded-xl">Lihat 3 gaya belajar</button></div>
+ </div>
+ <div class="bg-white rounded-3xl border-2 border-bp-line p-3"><img src="aset/img/maskot-banner.webp" alt="Maskot burung hantu BelajarPas dengan tulisan Kamu hoki banget ketemu BelajarPas" class="w-full h-auto"></div>
+</div>
+<div><h2 class="text-3xl font-extrabold text-bp-ink mb-6">Tiga langkah, tanpa ribet</h2><ol class="grid sm:grid-cols-3 gap-4"><li class="ljk-card p-5"><span class="ljk-bubble mb-3">1</span><h3 class="font-extrabold text-lg text-bp-ink">Jawab 8 pertanyaan</h3><p>Pilih yang paling mirip kebiasaanmu. Tidak ada jawaban salah.</p></li><li class="ljk-card p-5"><span class="ljk-bubble mb-3">2</span><h3 class="font-extrabold text-lg text-bp-ink">Isi nama dan email</h3><p>Boleh data contoh. Tidak perlu daftar atau login.</p></li><li class="ljk-card p-5"><span class="ljk-bubble mb-3">3</span><h3 class="font-extrabold text-lg text-bp-ink">Dapatkan tipsmu</h3><p>Lihat gaya yang paling sering muncul dan cara belajar yang bisa dicoba.</p></li></ol></div>
+<div id="vakPreview" class="scroll-mt-20"><h2 class="text-3xl font-extrabold text-bp-ink mb-6">Kira-kira kamu yang mana?</h2><div class="grid sm:grid-cols-3 gap-4"><div class="ljk-card p-5" style="border-top:6px solid var(--v)"><h3 class="font-extrabold text-xl" style="color:var(--v)">Visual</h3><p>Lebih nyaman dengan gambar, warna, bagan, dan peta konsep.</p></div><div class="ljk-card p-5" style="border-top:6px solid var(--a)"><h3 class="font-extrabold text-xl" style="color:var(--a)">Auditori</h3><p>Lebih nyaman mendengar penjelasan, berdiskusi, dan mengulang dengan suara.</p></div><div class="ljk-card p-5" style="border-top:6px solid var(--k)"><h3 class="font-extrabold text-xl" style="color:var(--k)">Kinestetik</h3><p>Lebih nyaman langsung mencoba, bergerak, dan berlatih soal.</p></div></div></div>
+<div class="max-w-2xl"><h2 class="text-3xl font-extrabold text-bp-ink mb-2">Yang sering ditanyakan</h2><details class="border-b-2 border-bp-line py-4"><summary class="font-bold cursor-pointer">Apakah perlu membuat akun?</summary><p class="mt-2">Tidak. Cukup masukkan kupon untuk membuka kuis.</p></details><details class="border-b-2 border-bp-line py-4"><summary class="font-bold cursor-pointer">Apakah data saya disimpan?</summary><p class="mt-2">Tidak. Nama dan email hanya dipakai di halaman ini.</p></details><details class="border-b-2 border-bp-line py-4"><summary class="font-bold cursor-pointer">Apakah hasilnya pasti benar?</summary><p class="mt-2">Hasil ini gambaran preferensi, bukan diagnosis. Belum ada bukti kuat bahwa belajar sesuai satu gaya meningkatkan nilai, jadi cobalah cara lain juga.</p></details></div>
+<div class="rounded-3xl p-8 sm:p-12 text-center text-white space-y-5" style="background:#0046d9"><h2 class="text-3xl font-extrabold">Ulangan berikutnya, coba cara baru</h2><p>Ambil diskon 50% sebelum tahun baruan.</p><button type="button" onclick="bukaBeli()" class="btn-primary px-7 py-4 rounded-xl text-lg">Coba beli</button></div>
+</section>
+
+        <!-- 2. HALAMAN KUIS (GAYA LJK) -->
+        </main>
+
+    <!-- Footer -->
+    <footer class="border-t-2 border-bp-line py-6 mt-10">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center text-xs sm:text-sm opacity-75 font-semibold">
+            © 2026 BelajarPas — Kuis Gaya Belajar VAK Interaktif
+        </div>
+    </footer>
+<dialog id="beli" aria-labelledby="judulBeli" class="rounded-3xl border-2 border-bp-line p-6 w-[92vw] max-w-md" style="background:var(--bg);color:var(--text)">
+ <h2 id="judulBeli" class="text-2xl font-extrabold text-bp-ink">Punya kupon?</h2>
+ <form id="formKupon" novalidate class="space-y-3 mt-3">
+  <label for="kupon" class="block font-bold">Kode kupon</label>
+  <input id="kupon" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="pesanKupon" class="w-full rounded-xl border-2 border-bp-line px-4 py-3" style="background:var(--bg)">
+  <p id="pesanKupon" aria-live="polite" class="font-bold" style="color:var(--a)"></p>
+  <button class="btn-primary w-full py-3 rounded-xl">Pakai kupon</button>
+ </form>
+ <div class="mt-5 pt-4 border-t-2 border-bp-line space-y-3">
+  <p>Belum punya kupon? Cari kuponnya dulu, atau beli dengan diskon 50%.</p>
+  <button type="button" id="tombolBeli" class="btn-secondary w-full py-3 rounded-xl">Beli dengan diskon 50%</button>
+  <p id="pesanBeli" aria-live="polite" class="text-sm"></p>
+  <button type="button" onclick="document.getElementById('beli').close()" class="underline">Tutup</button>
+ </div>
+</dialog>
+<script src="aset/js/landing.js"></script>
+</body>
+</html>
