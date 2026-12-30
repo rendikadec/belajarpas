@@ -1,0 +1,180 @@
+
+        /* Sistem Warna BelajarPas - Mode Terang (Default) */
+        :root {
+            --bg: #ffffff;
+            --ink: #0046d9;
+            --text: #14204a;
+            --line: #c5d6ff;
+            --soft: #eaf1ff;
+            --v: #0050f8;
+            --a: #b84300;
+            --k: #0d6e78;
+            --cta-bg: #ff6000;
+            --cta-text: #0b1538;
+        }
+
+        /* Sistem Warna BelajarPas - Mode Gelap */
+        [data-theme="dark"] {
+            --bg: #0e1430;
+            --ink: #a9c4ff;
+            --text: #eef1fb;
+            --line: #35467f;
+            --soft: #1b2754;
+            --v: #7fa8ff;
+            --a: #ff8a45;
+            --k: #4fd0c0;
+            --cta-bg: #ff6000;
+            --cta-text: #0b1538;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Atkinson Hyperlegible', sans-serif;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Bricolage Grotesque', sans-serif;
+        }
+
+        /* Utilitas Warna Kustom */
+        .bg-bp-bg { background-color: var(--bg); }
+        .bg-bp-soft { background-color: var(--soft); }
+        .text-bp-ink { color: var(--ink); }
+        .text-bp-text { color: var(--text); }
+        .border-bp-line { border-color: var(--line); }
+
+        .btn-primary {
+            background-color: var(--cta-bg);
+            color: var(--cta-text);
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-weight: 800;
+            border: 2px solid var(--cta-text);
+            box-shadow: 0 4px 0 var(--cta-text);
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+        [data-theme="dark"] .btn-primary {
+            border-color: #0b1538;
+            box-shadow: 0 4px 0 #070d24;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 var(--cta-text);
+        }
+        .btn-primary:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 var(--cta-text);
+        }
+
+        .btn-secondary {
+            background-color: var(--bg);
+            color: var(--ink);
+            border: 2px solid var(--line);
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-weight: 700;
+            transition: all 0.15s ease;
+        }
+        .btn-secondary:hover {
+            background-color: var(--soft);
+            border-color: var(--ink);
+        }
+
+        /* Gaya Lembar Jawaban Ujian (LJK) */
+        .ljk-card {
+            background-color: var(--bg);
+            border: 2px solid var(--line);
+            border-radius: 1.25rem;
+            box-shadow: 0 6px 0 var(--soft);
+        }
+        .ljk-option {
+            background-color: var(--bg);
+            border: 2px solid var(--line);
+            border-radius: 1rem;
+            transition: all 0.15s ease;
+            cursor: pointer;
+        }
+        .ljk-option:hover {
+            background-color: var(--soft);
+            border-color: var(--ink);
+        }
+        .ljk-option.selected {
+            background-color: var(--soft);
+            border-color: var(--ink);
+            box-shadow: 0 0 0 2px var(--ink);
+        }
+        .ljk-bubble {
+            width: 2.25rem;
+            height: 2.25rem;
+            border-radius: 9999px;
+            border: 2px solid var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-weight: 800;
+            color: var(--ink);
+            flex-shrink: 0;
+            transition: all 0.15s ease;
+        }
+        .ljk-option.selected .ljk-bubble {
+            background-color: var(--ink);
+            color: var(--bg);
+        }
+
+        /* Indikator Progres Bulat */
+        .progress-dot {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 9999px;
+            border: 2px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+        .progress-dot.done {
+            background-color: var(--ink);
+            border-color: var(--ink);
+            color: var(--bg);
+        }
+        .progress-dot.current {
+            border-color: #ff6000;
+            background-color: var(--soft);
+            color: var(--text);
+            transform: scale(1.1);
+        }
+
+        /* Garis latar LJK halus */
+        .ljk-grid-bg {
+            background-image: radial-gradient(var(--line) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* Animasi masuk halus */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.35s ease forwards;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* Warna VAK */
+        .vak-v { color: var(--v); }
+        .vak-a { color: var(--a); }
+        .vak-k { color: var(--k); }
+        .bg-vak-v { background-color: var(--v); }
+        .bg-vak-a { background-color: var(--a); }
+        .bg-vak-k { background-color: var(--k); }
+    
